@@ -1,0 +1,202 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+
+/* HERO SECTION */
+
+.student-hero{
+background:
+linear-gradient(rgba(0,0,0,.65),rgba(0,0,0,.65)),
+url("https://images.unsplash.com/photo-1503676260728-1c00da094a0b");
+background-size:cover;
+background-position:center;
+padding:80px;
+border-radius:18px;
+color:white;
+text-align:center;
+margin-bottom:40px;
+box-shadow:0 15px 40px rgba(0,0,0,.3);
+}
+
+
+/* DASHBOARD CARD */
+
+.dashboard-card{
+border:none;
+border-radius:16px;
+background:white;
+padding:30px;
+text-align:center;
+box-shadow:0 10px 30px rgba(0,0,0,.15);
+transition:.3s;
+}
+
+.dashboard-card:hover{
+transform:translateY(-6px);
+box-shadow:0 15px 40px rgba(0,0,0,.25);
+}
+
+
+/* ICON */
+
+.card-icon{
+font-size:50px;
+margin-bottom:15px;
+}
+
+
+/* BUTTON */
+
+.btn-action{
+border-radius:8px;
+padding:10px 18px;
+font-weight:600;
+}
+
+
+/* STATS */
+
+.stat-card{
+background:white;
+border-radius:14px;
+padding:20px;
+box-shadow:0 8px 25px rgba(0,0,0,.15);
+text-align:center;
+}
+
+.stat-icon{
+font-size:30px;
+margin-bottom:10px;
+}
+
+</style>
+
+
+<div class="container-fluid">
+
+
+<!-- HERO -->
+
+<div class="student-hero">
+
+<h1 class="fw-bold">
+
+<i class="fa fa-user-graduate"></i>
+Student Dashboard
+
+</h1>
+
+<p class="lead">
+
+Welcome {{ request.user.username }} — Access your assignments, attendance and AI assistant
+
+</p>
+
+</div>
+
+
+
+<!-- QUICK ACTIONS -->
+
+<div class="row g-4">
+
+
+<!-- ASSIGNMENTS -->
+
+<div class="col-md-4">
+
+<div class="dashboard-card">
+
+<div class="card-icon text-primary">
+
+<i class="fa fa-book"></i>
+
+</div>
+
+<h4>Assignments</h4>
+
+<p>
+View assignments uploaded by your teachers.
+</p>
+
+<a href="/student/assignments/" class="btn btn-primary btn-action">
+
+<i class="fa fa-eye"></i>
+View Assignments
+
+</a>
+
+</div>
+
+</div>
+
+
+
+<!-- ATTENDANCE -->
+
+<div class="col-md-4">
+
+<div class="dashboard-card">
+
+<div class="card-icon text-success">
+
+<i class="fa fa-calendar-check"></i>
+
+</div>
+
+<h4>Attendance</h4>
+
+<p>
+Track your daily attendance and reports.
+</p>
+
+<a href="/student/attendance/" class="btn btn-success btn-action">
+
+<i class="fa fa-chart-line"></i>
+View Attendance
+
+</a>
+
+</div>
+
+</div>
+
+
+
+<!-- CHATBOT -->
+
+<div class="col-md-4">
+
+<div class="dashboard-card">
+
+<div class="card-icon text-danger">
+
+<i class="fa fa-robot"></i>
+
+</div>
+
+<h4>AI Chatbot</h4>
+
+<p>
+Ask academic questions and get instant help.
+</p>
+
+<a href="/chatbot/" class="btn btn-danger btn-action">
+
+<i class="fa fa-comment"></i>
+Ask Chatbot
+
+</a>
+
+</div>
+
+</div>
+
+
+</div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,163 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+
+/* HEADER */
+
+.chat-header{
+background:
+linear-gradient(rgba(0,0,0,.65),rgba(0,0,0,.65)),
+url("https://images.unsplash.com/photo-1522202176988-66273c2fd55f");
+background-size:cover;
+background-position:center;
+padding:60px;
+border-radius:16px;
+color:white;
+text-align:center;
+margin-bottom:35px;
+box-shadow:0 12px 35px rgba(0,0,0,.25);
+}
+
+
+/* CHAT CARD */
+
+.chat-card{
+background:white;
+border-radius:16px;
+box-shadow:0 10px 30px rgba(0,0,0,.15);
+padding:25px;
+}
+
+
+/* STUDENT ITEM */
+
+.student-item{
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:12px;
+border-bottom:1px solid #eee;
+transition:.3s;
+}
+
+.student-item:hover{
+background:#f5f7ff;
+}
+
+
+/* AVATAR */
+
+.avatar{
+width:45px;
+height:45px;
+border-radius:50%;
+background:#0d6efd;
+display:flex;
+align-items:center;
+justify-content:center;
+color:white;
+font-weight:bold;
+font-size:18px;
+}
+
+
+/* CHAT BUTTON */
+
+.btn-chat{
+background:linear-gradient(45deg,#0d6efd,#4dabf7);
+border:none;
+color:white;
+padding:6px 14px;
+border-radius:6px;
+font-size:14px;
+}
+
+</style>
+
+
+
+<div class="container-fluid">
+
+<!-- HEADER -->
+
+<div class="chat-header">
+
+<h2 class="fw-bold">
+
+<i class="fa fa-comments"></i>
+Student Chat
+
+</h2>
+
+<p>Start conversation with students</p>
+
+</div>
+
+
+
+<div class="row justify-content-center">
+
+<div class="col-lg-7">
+
+<div class="chat-card">
+
+<h4 class="mb-3">
+
+<i class="fa fa-users text-primary"></i>
+Students
+
+</h4>
+
+
+{% for s in students %}
+
+<div class="student-item">
+
+<div class="d-flex align-items-center gap-3">
+
+<div class="avatar">
+
+{{ s.user.username|first|upper }}
+
+</div>
+
+<div>
+
+<strong>{{ s.user.username }}</strong>
+
+</div>
+
+</div>
+
+
+<a href="/chat/{{s.user.id}}/" class="btn btn-chat">
+
+<i class="fa fa-comment"></i>
+Chat
+
+</a>
+
+</div>
+
+{% empty %}
+
+<p class="text-center text-muted mt-3">
+
+No students available
+
+</p>
+
+{% endfor %}
+
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,11 @@
+<h2>Send Notification</h2>
+
+<form method="post">
+
+{% csrf_token %}
+
+{{form.as_p}}
+
+<button>Send</button>
+
+</form>

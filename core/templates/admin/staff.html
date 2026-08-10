@@ -1,0 +1,356 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+
+/* HEADER */
+
+.staff-header{
+background:
+linear-gradient(rgba(0,0,0,.65),rgba(0,0,0,.65)),
+url("https://images.unsplash.com/photo-1522202176988-66273c2fd55f");
+background-size:cover;
+background-position:center;
+padding:55px;
+color:white;
+border-radius:16px;
+margin-bottom:40px;
+text-align:center;
+box-shadow:0 15px 40px rgba(0,0,0,.25);
+}
+
+
+/* FORM CARD */
+
+.form-card{
+background:white;
+border-radius:16px;
+box-shadow:0 12px 35px rgba(0,0,0,.15);
+padding:30px;
+}
+
+
+/* INPUT GROUP */
+
+.input-group-text{
+background:#0d6efd;
+color:white;
+border:none;
+}
+
+
+/* INPUT */
+
+.form-control{
+border-radius:8px;
+padding:12px;
+border:1px solid #ddd;
+transition:.3s;
+}
+
+.form-control:focus{
+border-color:#0d6efd;
+box-shadow:0 0 0 3px rgba(13,110,253,.2);
+}
+
+
+/* SELECT FIX */
+
+select.form-control{
+appearance:none;
+background:white;
+}
+
+
+/* BUTTON */
+
+.btn-add{
+background:linear-gradient(45deg,#0d6efd,#4dabf7);
+border:none;
+padding:12px;
+font-weight:600;
+border-radius:8px;
+color:white;
+transition:0.3s;
+}
+
+.btn-add:hover{
+transform:translateY(-2px);
+box-shadow:0 8px 20px rgba(0,0,0,.2);
+}
+
+
+/* TABLE */
+
+.table-card{
+background:white;
+border-radius:16px;
+box-shadow:0 10px 30px rgba(0,0,0,.15);
+padding:25px;
+}
+
+.table-hover tbody tr:hover{
+background:#f5f7ff;
+}
+
+
+/* AVATAR */
+
+.avatar{
+width:40px;
+height:40px;
+border-radius:50%;
+background:#0d6efd;
+display:flex;
+align-items:center;
+justify-content:center;
+color:white;
+font-weight:bold;
+}
+
+</style>
+
+
+
+<div class="container-fluid">
+
+
+<!-- HEADER -->
+
+<div class="staff-header">
+
+<h2 class="fw-bold">
+<i class="fa fa-chalkboard-teacher"></i>
+Staff Management
+</h2>
+
+<p class="mb-0">Manage teaching staff in EduSmart system</p>
+
+</div>
+
+
+
+<div class="row g-4">
+
+
+<!-- ADD STAFF FORM -->
+
+<div class="col-lg-4">
+
+<div class="form-card">
+
+<h4 class="mb-4 text-center fw-bold">
+<i class="fa fa-user-plus text-primary"></i>
+Add Staff
+</h4>
+
+<form method="post">
+
+{% csrf_token %}
+
+
+<!-- USERNAME -->
+
+<div class="mb-3">
+
+<label class="form-label fw-semibold">Username</label>
+
+<div class="input-group">
+
+<span class="input-group-text">
+<i class="fa fa-user"></i>
+</span>
+
+<input type="text" name="username" class="form-control" required>
+
+</div>
+
+</div>
+
+
+<!-- PASSWORD -->
+
+<div class="mb-3">
+
+<label class="form-label fw-semibold">Password</label>
+
+<div class="input-group">
+
+<span class="input-group-text">
+<i class="fa fa-lock"></i>
+</span>
+
+<input type="password" name="password" class="form-control" required>
+
+</div>
+
+</div>
+
+
+<!-- DEPARTMENT -->
+
+<div class="mb-3">
+
+<label class="form-label fw-semibold">Department</label>
+
+<div class="input-group">
+
+<span class="input-group-text">
+<i class="fa fa-building"></i>
+</span>
+
+<select name="department" class="form-control" required>
+
+<option value="">Select Department</option>
+
+{% for d in departments %}
+
+<option value="{{ d.id }}">{{ d.name }}</option>
+
+{% endfor %}
+
+</select>
+
+</div>
+
+</div>
+
+
+<!-- DESIGNATION -->
+
+<div class="mb-3">
+
+<label class="form-label fw-semibold">Designation</label>
+
+<div class="input-group">
+
+<span class="input-group-text">
+<i class="fa fa-id-badge"></i>
+</span>
+
+<input type="text" name="designation" class="form-control">
+
+</div>
+
+</div>
+
+
+<!-- JOINED DATE -->
+
+<div class="mb-4">
+
+<label class="form-label fw-semibold">Joined Date</label>
+
+<div class="input-group">
+
+<span class="input-group-text">
+<i class="fa fa-calendar"></i>
+</span>
+
+<input type="date" name="joined_date" class="form-control">
+
+</div>
+
+</div>
+
+
+<button class="btn btn-add w-100">
+<i class="fa fa-plus"></i> Add Staff
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+
+
+<!-- STAFF TABLE -->
+
+<div class="col-lg-8">
+
+<div class="table-card">
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+
+<h4 class="fw-bold">
+<i class="fa fa-list text-success"></i> Staff List
+</h4>
+
+<span class="badge bg-primary fs-6">
+{{ staff|length }} Staff
+</span>
+
+</div>
+
+
+<table class="table table-hover">
+
+<thead class="table-dark">
+
+<tr>
+<th>#</th>
+<th>Staff</th>
+<th>Username</th>
+<th>Designation</th>
+<th>Department</th>
+</tr>
+
+</thead>
+
+
+<tbody>
+
+{% for s in staff %}
+
+<tr>
+
+<td>{{ forloop.counter }}</td>
+
+<td>
+
+<div class="d-flex align-items-center gap-2">
+
+<div class="avatar">
+{{ s.user.username|first|upper }}
+</div>
+
+<strong>{{ s.user.username }}</strong>
+
+</div>
+
+</td>
+
+<td>{{ s.user.username }}</td>
+
+<td>{{ s.designation }}</td>
+
+<td>{{ s.department.name }}</td>
+
+</tr>
+
+{% empty %}
+
+<tr>
+<td colspan="5" class="text-center text-muted">
+No staff available
+</td>
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

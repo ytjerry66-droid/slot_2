@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+
+/* HERO HEADER */
+
+.assignment-hero{
+background:
+linear-gradient(rgba(0,0,0,.65),rgba(0,0,0,.65)),
+url("https://images.unsplash.com/photo-1523580846011-d3a5bc25702b");
+background-size:cover;
+background-position:center;
+padding:70px;
+border-radius:18px;
+color:white;
+text-align:center;
+margin-bottom:40px;
+box-shadow:0 15px 40px rgba(0,0,0,.3);
+}
+
+
+/* ASSIGNMENT CARD */
+
+.assignment-card{
+background:white;
+border-radius:16px;
+padding:25px;
+box-shadow:0 10px 30px rgba(0,0,0,.15);
+transition:.3s;
+}
+
+.assignment-card:hover{
+transform:translateY(-5px);
+box-shadow:0 15px 40px rgba(0,0,0,.25);
+}
+
+
+/* ICON */
+
+.assignment-icon{
+font-size:40px;
+margin-bottom:15px;
+}
+
+
+/* BUTTON */
+
+.btn-submit{
+border-radius:8px;
+font-weight:600;
+padding:8px 16px;
+}
+
+</style>
+
+
+<div class="container-fluid">
+
+
+<!-- HEADER -->
+
+<div class="assignment-hero">
+
+<h1 class="fw-bold">
+
+<i class="fa fa-book"></i>
+Student Assignments
+
+</h1>
+
+<p class="lead">
+
+View and submit assignments uploaded by your teachers
+
+</p>
+
+</div>
+
+
+
+<div class="row g-4">
+
+
+{% for a in assignments %}
+
+<div class="col-md-4">
+
+<div class="assignment-card text-center">
+
+<div class="assignment-icon text-primary">
+
+<i class="fa fa-file-alt"></i>
+
+</div>
+
+<h5 class="fw-bold">
+
+{{ a.title }}
+
+</h5>
+
+<p class="text-muted">
+
+Course: {{ a.course }}
+
+</p>
+
+<a href="/student/submit-assignment/?id={{a.id}}" class="btn btn-success btn-submit">
+
+<i class="fa fa-upload"></i>
+Submit Assignment
+
+</a>
+
+</div>
+
+</div>
+
+{% empty %}
+
+<div class="col-12">
+
+<div class="alert alert-info text-center">
+
+<i class="fa fa-info-circle"></i>
+No assignments available
+
+</div>
+
+</div>
+
+{% endfor %}
+
+
+</div>
+
+</div>
+
+{% endblock %}

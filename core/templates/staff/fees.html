@@ -1,0 +1,270 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+
+/* HEADER BANNER */
+
+.fee-header{
+background:
+linear-gradient(rgba(0,0,0,.65),rgba(0,0,0,.65)),
+url("https://images.unsplash.com/photo-1554224155-8d04cb21cd6c");
+background-size:cover;
+background-position:center;
+padding:60px;
+border-radius:16px;
+color:white;
+text-align:center;
+margin-bottom:35px;
+box-shadow:0 12px 35px rgba(0,0,0,.25);
+}
+
+
+/* FORM CARD */
+
+.fee-form-card{
+background:rgba(255,255,255,0.95);
+border-radius:16px;
+box-shadow:0 10px 30px rgba(0,0,0,.15);
+padding:25px;
+}
+
+
+/* INPUT */
+
+.form-control{
+border-radius:8px;
+padding:12px;
+border:1px solid #ddd;
+}
+
+.form-control:focus{
+border-color:#0d6efd;
+box-shadow:0 0 0 3px rgba(13,110,253,.2);
+}
+
+
+/* BUTTON */
+
+.btn-add{
+background:linear-gradient(45deg,#0d6efd,#4dabf7);
+border:none;
+padding:12px;
+font-weight:600;
+border-radius:8px;
+color:white;
+}
+
+.btn-add:hover{
+box-shadow:0 8px 20px rgba(0,0,0,.25);
+}
+
+
+/* TABLE CARD */
+
+.table-card{
+background:white;
+border-radius:16px;
+box-shadow:0 10px 30px rgba(0,0,0,.15);
+padding:25px;
+}
+
+.table-hover tbody tr:hover{
+background:#f5f7ff;
+}
+
+
+/* BADGE */
+
+.amount-badge{
+background:#198754;
+padding:6px 10px;
+border-radius:6px;
+color:white;
+font-weight:600;
+}
+
+</style>
+
+
+
+<div class="container-fluid">
+
+<!-- HEADER -->
+
+<div class="fee-header">
+
+<h2 class="fw-bold">
+
+<i class="fa fa-money-bill-wave"></i>
+Course Fees Management
+
+</h2>
+
+<p class="mb-0">Add and manage course fees</p>
+
+</div>
+
+
+
+<div class="row g-4">
+
+
+<!-- ADD FEE FORM -->
+
+<div class="col-lg-4">
+
+<div class="fee-form-card">
+
+<h4 class="mb-4 text-center fw-bold">
+
+<i class="fa fa-plus-circle text-primary"></i>
+Add Course Fee
+
+</h4>
+
+<form method="post">
+
+{% csrf_token %}
+
+<div class="mb-3">
+
+<label class="form-label fw-semibold">Course</label>
+
+<select name="course" class="form-control">
+
+{% for c in courses %}
+
+<option value="{{c.id}}">{{c.course_name}}</option>
+
+{% endfor %}
+
+</select>
+
+</div>
+
+
+<div class="mb-3">
+
+<label class="form-label fw-semibold">Fee Amount</label>
+
+<input type="number" name="amount" class="form-control" placeholder="Enter fee amount">
+
+</div>
+
+
+<div class="mb-4">
+
+<label class="form-label fw-semibold">Description</label>
+
+<input type="text" name="description" class="form-control" placeholder="Fee description">
+
+</div>
+
+
+<button class="btn btn-add w-100">
+
+<i class="fa fa-plus"></i>
+Add Fee
+
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+
+
+<!-- FEE LIST -->
+
+<div class="col-lg-8">
+
+<div class="table-card">
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+
+<h4 class="fw-bold">
+
+<i class="fa fa-list text-success"></i>
+Course Fees
+
+</h4>
+
+<span class="badge bg-primary fs-6">
+
+{{ fees|length }} Fees
+
+</span>
+
+</div>
+
+
+<table class="table table-hover">
+
+<thead class="table-dark">
+
+<tr>
+
+<th>#</th>
+<th>Course</th>
+<th>Amount</th>
+<th>Description</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for f in fees %}
+
+<tr>
+
+<td>{{ forloop.counter }}</td>
+
+<td>{{ f.course.course_name }}</td>
+
+<td>
+
+<span class="amount-badge">
+
+₹ {{ f.amount }}
+
+</span>
+
+</td>
+
+<td>{{ f.description }}</td>
+
+</tr>
+
+{% empty %}
+
+<tr>
+
+<td colspan="4" class="text-center text-muted">
+
+No fees added
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,303 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+
+/* HEADER */
+
+.assignment-header{
+background:
+linear-gradient(rgba(0,0,0,.65),rgba(0,0,0,.65)),
+url("https://images.unsplash.com/photo-1503676260728-1c00da094a0b");
+background-size:cover;
+background-position:center;
+padding:70px 20px;
+color:white;
+border-radius:18px;
+margin-bottom:40px;
+text-align:center;
+box-shadow:0 15px 40px rgba(0,0,0,.25);
+}
+
+/* CARD */
+
+.assignment-card{
+background:white;
+border-radius:16px;
+box-shadow:0 10px 35px rgba(0,0,0,.15);
+padding:40px;
+}
+
+/* TITLE */
+
+.form-title{
+font-size:22px;
+font-weight:600;
+margin-bottom:30px;
+text-align:center;
+}
+
+/* FORM */
+
+.form-label{
+font-weight:600;
+margin-bottom:6px;
+}
+
+.form-control,
+select,
+textarea{
+border-radius:8px !important;
+padding:10px 12px !important;
+border:1px solid #ddd !important;
+width:100%;
+transition:all .25s ease;
+}
+
+.form-control:focus,
+select:focus,
+textarea:focus{
+border-color:#0d6efd !important;
+box-shadow:0 0 0 2px rgba(13,110,253,.15);
+outline:none;
+}
+
+textarea{
+min-height:120px;
+resize:none;
+}
+
+/* INPUT GROUP */
+
+.input-group-text{
+background:#0d6efd;
+color:white;
+border:none;
+border-radius:8px 0 0 8px;
+}
+
+/* BUTTON */
+
+.btn-create{
+background:linear-gradient(45deg,#0d6efd,#4dabf7);
+border:none;
+padding:13px;
+font-weight:600;
+border-radius:8px;
+color:white;
+font-size:16px;
+transition:all .25s ease;
+}
+
+.btn-create:hover{
+transform:translateY(-1px);
+box-shadow:0 8px 20px rgba(0,0,0,.25);
+}
+
+/* ASSIGNMENT TABLE */
+
+.assignment-table{
+background:white;
+border-radius:16px;
+box-shadow:0 10px 35px rgba(0,0,0,.15);
+padding:25px;
+margin-top:30px;
+}
+
+.assignment-table table{
+margin-bottom:0;
+}
+
+</style>
+
+
+
+<div class="container-fluid">
+
+
+<!-- HEADER -->
+
+<div class="assignment-header">
+
+<h2 class="fw-bold">
+<i class="fa fa-file-alt"></i>
+Create Assignment
+</h2>
+
+<p class="lead mb-0">
+Publish assignments for students quickly
+</p>
+
+</div>
+
+
+
+<!-- ASSIGNMENT FORM -->
+
+<div class="row justify-content-center">
+
+<div class="col-lg-6">
+
+<div class="assignment-card">
+
+<div class="form-title">
+
+<i class="fa fa-plus-circle text-primary"></i>
+New Assignment
+
+</div>
+
+
+<form method="post">
+
+{% csrf_token %}
+
+<div class="mb-3">
+
+<label class="form-label">Assignment Title</label>
+
+<div class="input-group">
+
+<span class="input-group-text">
+<i class="fa fa-heading"></i>
+</span>
+
+{{ form.title }}
+
+</div>
+
+</div>
+
+
+<div class="mb-3">
+
+<label class="form-label">Description</label>
+
+{{ form.description }}
+
+</div>
+
+
+<div class="mb-3">
+
+<label class="form-label">Course</label>
+
+<div class="input-group">
+
+<span class="input-group-text">
+<i class="fa fa-book"></i>
+</span>
+
+{{ form.course }}
+
+</div>
+
+</div>
+
+
+<div class="mb-4">
+
+<label class="form-label">Due Date</label>
+
+<div class="input-group">
+
+<span class="input-group-text">
+<i class="fa fa-calendar"></i>
+</span>
+
+{{ form.due_date }}
+
+</div>
+
+</div>
+
+
+<button type="submit" class="btn btn-create w-100">
+
+<i class="fa fa-upload"></i>
+Create Assignment
+
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<!-- ASSIGNMENT LIST -->
+
+<div class="row justify-content-center">
+
+<div class="col-lg-10">
+
+<div class="assignment-table">
+
+<h4 class="mb-3">
+
+<i class="fa fa-list text-success"></i>
+Assignment List
+
+</h4>
+
+<table class="table table-hover">
+
+<thead class="table-dark">
+
+<tr>
+<th>#</th>
+<th>Title</th>
+<th>Course</th>
+<th>Due Date</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for a in assignments %}
+
+<tr>
+
+<td>{{ forloop.counter }}</td>
+
+<td>{{ a.title }}</td>
+
+<td>{{ a.course }}</td>
+
+<td>{{ a.due_date }}</td>
+
+</tr>
+
+{% empty %}
+
+<tr>
+
+<td colspan="4" class="text-center text-muted">
+
+No assignments created yet
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+
+/* HEADER */
+
+.chat-header{
+background:
+linear-gradient(rgba(0,0,0,.65),rgba(0,0,0,.65)),
+url("https://images.unsplash.com/photo-1516321318423-f06f85e504b3");
+background-size:cover;
+background-position:center;
+padding:60px;
+border-radius:16px;
+color:white;
+text-align:center;
+margin-bottom:35px;
+box-shadow:0 12px 35px rgba(0,0,0,.25);
+}
+
+
+/* STAFF CARD */
+
+.staff-card{
+background:white;
+border-radius:14px;
+box-shadow:0 10px 30px rgba(0,0,0,.15);
+padding:18px;
+transition:.3s;
+display:flex;
+align-items:center;
+justify-content:space-between;
+}
+
+.staff-card:hover{
+transform:translateY(-3px);
+background:#f5f7ff;
+}
+
+
+/* AVATAR */
+
+.avatar{
+width:45px;
+height:45px;
+border-radius:50%;
+background:#0d6efd;
+display:flex;
+align-items:center;
+justify-content:center;
+color:white;
+font-weight:bold;
+font-size:18px;
+}
+
+
+/* CHAT BUTTON */
+
+.btn-chat{
+background:linear-gradient(45deg,#0d6efd,#4dabf7);
+border:none;
+padding:7px 16px;
+border-radius:6px;
+color:white;
+font-weight:500;
+}
+
+.btn-chat:hover{
+box-shadow:0 8px 20px rgba(0,0,0,.25);
+}
+
+</style>
+
+
+
+<div class="container-fluid">
+
+<!-- HEADER -->
+
+<div class="chat-header">
+
+<h2 class="fw-bold">
+
+<i class="fa fa-comments"></i>
+Chat with Staff
+
+</h2>
+
+<p class="mb-0">
+Start conversation with your teachers
+</p>
+
+</div>
+
+
+
+<div class="row g-3">
+
+{% for s in staff %}
+
+<div class="col-md-6">
+
+<div class="staff-card">
+
+<div class="d-flex align-items-center gap-3">
+
+<div class="avatar">
+
+{{ s.user.username|first|upper }}
+
+</div>
+
+<div>
+
+<strong>{{ s.user.username }}</strong>
+
+</div>
+
+</div>
+
+
+<a href="/chat/{{s.user.id}}/" class="btn btn-chat">
+
+<i class="fa fa-comment"></i>
+Chat
+
+</a>
+
+</div>
+
+</div>
+
+{% empty %}
+
+<div class="text-center text-muted mt-4">
+
+No staff available for chat
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+{% endblock %}

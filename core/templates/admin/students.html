@@ -1,0 +1,190 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+
+/* HEADER */
+
+.student-header{
+background:
+linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),
+url("https://images.unsplash.com/photo-1523240795612-9a054b0db644");
+background-size:cover;
+background-position:center;
+padding:50px;
+color:white;
+border-radius:15px;
+margin-bottom:35px;
+text-align:center;
+box-shadow:0 12px 35px rgba(0,0,0,.25);
+}
+
+
+/* TABLE CARD */
+
+.table-card{
+background:white;
+border-radius:14px;
+box-shadow:0 10px 30px rgba(0,0,0,.15);
+padding:20px;
+}
+
+
+/* AVATAR */
+
+.avatar{
+width:40px;
+height:40px;
+border-radius:50%;
+background:#0d6efd;
+display:flex;
+align-items:center;
+justify-content:center;
+color:white;
+font-weight:bold;
+}
+
+
+/* TABLE HOVER */
+
+.table-modern tbody tr:hover{
+background:#f5f7ff;
+}
+
+
+/* BADGE */
+
+.badge-course{
+background:#198754;
+padding:6px 10px;
+border-radius:8px;
+font-size:12px;
+}
+
+</style>
+
+
+<div class="container-fluid">
+
+
+<!-- HEADER -->
+
+<div class="student-header">
+
+<h2 class="fw-bold">
+
+<i class="fa fa-user-graduate"></i>
+Student Management
+
+</h2>
+
+<p class="mb-0">
+
+View and manage all registered students
+
+</p>
+
+</div>
+
+
+
+<!-- STUDENT TABLE -->
+
+<div class="table-card">
+
+<div class="d-flex justify-content-between mb-3">
+
+<h4>
+
+<i class="fa fa-list text-primary"></i>
+Student List
+
+</h4>
+
+<span class="badge bg-primary">
+
+{{ students|length }} Students
+
+</span>
+
+</div>
+
+
+<table class="table table-hover table-modern">
+
+<thead class="table-dark">
+
+<tr>
+
+<th>#</th>
+<th>Student</th>
+<th>Username</th>
+<th>Course</th>
+
+</tr>
+
+</thead>
+
+
+<tbody>
+
+{% for s in students %}
+
+<tr>
+
+<td>{{ forloop.counter }}</td>
+
+<td>
+
+<div class="d-flex align-items-center gap-2">
+
+<div class="avatar">
+
+{{ s.user.username|first|upper }}
+
+</div>
+
+<strong>{{ s.user.username }}</strong>
+
+</div>
+
+</td>
+
+<td>{{ s.user.username }}</td>
+
+<td>
+
+<span class="badge-course">
+
+{{ s.course }}
+
+</span>
+
+</td>
+
+</tr>
+
+{% empty %}
+
+<tr>
+
+<td colspan="4" class="text-center text-muted">
+
+No students available
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+{% endblock %}

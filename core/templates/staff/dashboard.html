@@ -1,0 +1,213 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+
+/* HERO HEADER */
+
+.staff-hero{
+background:
+linear-gradient(rgba(0,0,0,.65),rgba(0,0,0,.65)),
+url("https://images.unsplash.com/photo-1523580846011-d3a5bc25702b");
+background-size:cover;
+background-position:center;
+padding:70px;
+border-radius:18px;
+color:white;
+margin-bottom:40px;
+box-shadow:0 15px 40px rgba(0,0,0,.3);
+}
+
+/* CARD */
+
+.dashboard-card{
+border:none;
+border-radius:16px;
+padding:30px;
+text-align:center;
+background:white;
+box-shadow:0 10px 30px rgba(0,0,0,.15);
+transition:0.3s;
+}
+
+.dashboard-card:hover{
+transform:translateY(-6px);
+box-shadow:0 15px 40px rgba(0,0,0,.25);
+}
+
+/* ICON */
+
+.card-icon{
+font-size:45px;
+margin-bottom:15px;
+}
+
+/* BUTTON */
+
+.btn-dashboard{
+border-radius:8px;
+font-weight:600;
+padding:10px 18px;
+}
+
+/* STATS */
+
+.stat-card{
+background:white;
+border-radius:14px;
+padding:20px;
+box-shadow:0 8px 25px rgba(0,0,0,.15);
+text-align:center;
+}
+
+.stat-icon{
+font-size:30px;
+margin-bottom:10px;
+}
+
+</style>
+
+
+<div class="container-fluid">
+
+
+<!-- HERO -->
+
+<div class="staff-hero text-center">
+
+<h1 class="fw-bold">
+
+<i class="fa fa-chalkboard-teacher"></i>
+Staff Dashboard
+
+</h1>
+
+<p class="lead">
+Welcome {{ request.user.username }} — Manage assignments and student attendance easily
+</p>
+
+</div>
+
+
+
+<!-- QUICK STATS -->
+
+<div class="row mb-4 g-4">
+
+<div class="col-md-4">
+
+<div class="stat-card">
+
+<div class="stat-icon text-primary">
+<i class="fa fa-user-graduate"></i>
+</div>
+
+<h5>Total Students</h5>
+
+<h3>{{ students_count|default:"0" }}</h3>
+
+</div>
+
+</div>
+
+
+<div class="col-md-4">
+
+<div class="stat-card">
+
+<div class="stat-icon text-success">
+<i class="fa fa-book"></i>
+</div>
+
+<h5>Total Courses</h5>
+
+<h3>{{ courses_count|default:"0" }}</h3>
+
+</div>
+
+</div>
+
+
+<div class="col-md-4">
+
+<div class="stat-card">
+
+<div class="stat-icon text-danger">
+<i class="fa fa-tasks"></i>
+</div>
+
+<h5>Assignments</h5>
+
+<h3>{{ assignments_count|default:"0" }}</h3>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<!-- ACTION CARDS -->
+
+<div class="row g-4">
+
+
+<div class="col-md-6">
+
+<div class="dashboard-card">
+
+<div class="card-icon text-primary">
+<i class="fa fa-file-alt"></i>
+</div>
+
+<h4>Create Assignment</h4>
+
+<p>
+Upload assignments and tasks for students in your courses.
+</p>
+
+<a href="/staff/create-assignment/" class="btn btn-primary btn-dashboard">
+
+<i class="fa fa-plus"></i>
+Create Assignment
+
+</a>
+
+</div>
+
+</div>
+
+
+<div class="col-md-6">
+
+<div class="dashboard-card">
+
+<div class="card-icon text-success">
+<i class="fa fa-calendar-check"></i>
+</div>
+
+<h4>Mark Attendance</h4>
+
+<p>
+Track and manage student attendance for each class.
+</p>
+
+<a href="/staff/mark-attendance/" class="btn btn-success btn-dashboard">
+
+<i class="fa fa-check"></i>
+Mark Attendance
+
+</a>
+
+</div>
+
+</div>
+
+
+</div>
+
+</div>
+
+{% endblock %}

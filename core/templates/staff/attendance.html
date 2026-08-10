@@ -1,0 +1,207 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+
+/* HEADER */
+
+.attendance-header{
+background:
+linear-gradient(rgba(0,0,0,.65),rgba(0,0,0,.65)),
+url("https://images.unsplash.com/photo-1523240795612-9a054b0db644");
+background-size:cover;
+background-position:center;
+padding:60px;
+color:white;
+border-radius:16px;
+margin-bottom:35px;
+text-align:center;
+box-shadow:0 12px 35px rgba(0,0,0,.25);
+}
+
+
+/* CARD */
+
+.attendance-card{
+background:white;
+border-radius:16px;
+padding:30px;
+box-shadow:0 10px 30px rgba(0,0,0,.15);
+}
+
+
+/* INPUT */
+
+.form-control{
+border-radius:8px;
+padding:10px;
+border:1px solid #ddd;
+}
+
+
+/* TABLE */
+
+.table-hover tbody tr:hover{
+background:#f4f7ff;
+}
+
+
+/* AVATAR */
+
+.avatar{
+width:35px;
+height:35px;
+border-radius:50%;
+background:#0d6efd;
+display:flex;
+align-items:center;
+justify-content:center;
+color:white;
+font-weight:bold;
+}
+
+
+/* BUTTON */
+
+.btn-submit{
+background:linear-gradient(45deg,#0d6efd,#4dabf7);
+border:none;
+padding:12px;
+border-radius:8px;
+font-weight:600;
+color:white;
+transition:0.3s;
+}
+
+.btn-submit:hover{
+transform:translateY(-2px);
+box-shadow:0 10px 25px rgba(0,0,0,.2);
+}
+
+</style>
+
+
+<div class="container-fluid">
+
+
+<!-- HEADER -->
+
+<div class="attendance-header">
+
+<h1 class="fw-bold">
+
+<i class="fa fa-calendar-check"></i>
+Mark Attendance
+
+</h1>
+
+<p class="lead">
+
+Track daily attendance for students
+
+</p>
+
+</div>
+
+
+
+<div class="row justify-content-center">
+
+<div class="col-lg-8">
+
+
+<div class="attendance-card">
+
+<form method="post">
+
+{% csrf_token %}
+
+
+<!-- DATE -->
+
+<div class="mb-4">
+
+<label class="form-label fw-bold">Select Date</label>
+
+<input type="date" name="date" class="form-control" required>
+
+</div>
+
+
+
+<table class="table table-hover">
+
+<thead class="table-dark">
+
+<tr>
+<th>#</th>
+<th>Student</th>
+<th>Status</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for s in students %}
+
+<tr>
+
+<td>{{ forloop.counter }}</td>
+
+<td>
+
+<div class="d-flex align-items-center gap-2">
+
+<div class="avatar">
+
+{{ s.user.username|first|upper }}
+
+</div>
+
+<strong>{{ s.user.username }}</strong>
+
+</div>
+
+</td>
+
+<td>
+
+<select name="{{ s.id }}" class="form-control">
+
+<option value="Present">Present</option>
+<option value="Absent">Absent</option>
+
+</select>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+
+<button class="btn btn-submit w-100">
+
+<i class="fa fa-check"></i>
+Submit Attendance
+
+</button>
+
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

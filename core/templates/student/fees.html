@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+
+.student-fee-header{
+background:
+linear-gradient(rgba(0,0,0,.65),rgba(0,0,0,.65)),
+url("https://images.unsplash.com/photo-1523240795612-9a054b0db644");
+background-size:cover;
+padding:60px;
+border-radius:16px;
+color:white;
+margin-bottom:35px;
+text-align:center;
+}
+
+.fee-card{
+background:white;
+border-radius:16px;
+padding:25px;
+box-shadow:0 10px 30px rgba(0,0,0,.15);
+}
+
+</style>
+
+
+<div class="container-fluid">
+
+<div class="student-fee-header">
+
+<h2>
+<i class="fa fa-wallet"></i>
+My Course Fees
+</h2>
+
+</div>
+
+
+<div class="row justify-content-center">
+
+<div class="col-lg-8">
+
+<div class="fee-card">
+
+<table class="table table-hover">
+
+<tr>
+<th>#</th>
+<th>Course</th>
+<th>Amount</th>
+<th>Action</th>
+</tr>
+
+{% for f in fees %}
+
+<tr>
+
+<td>{{forloop.counter}}</td>
+
+<td>{{f.course.course_name}}</td>
+
+<td>₹ {{f.amount}}</td>
+
+<td>
+
+<a href="/pay-fee/{{f.id}}/" class="btn btn-primary btn-sm">
+
+<i class="fa fa-credit-card"></i> Pay
+
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

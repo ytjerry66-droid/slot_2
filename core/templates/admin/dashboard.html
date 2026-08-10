@@ -1,0 +1,282 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+
+/* HERO HEADER */
+
+.dashboard-hero{
+background:
+linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)),
+url("https://images.unsplash.com/photo-1523240795612-9a054b0db644");
+background-size:cover;
+background-position:center;
+border-radius:10px;
+padding:40px;
+color:white;
+margin-bottom:30px;
+}
+
+/* GLASS CARDS */
+
+.stat-card{
+border:none;
+border-radius:12px;
+color:white;
+transition:0.4s;
+}
+
+.stat-card:hover{
+transform:translateY(-6px);
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* ACTION BUTTONS */
+
+.action-btn{
+padding:20px;
+font-size:16px;
+border-radius:10px;
+transition:0.3s;
+}
+
+.action-btn:hover{
+transform:scale(1.05);
+}
+
+</style>
+
+
+<div class="container-fluid">
+
+<!-- HERO HEADER -->
+
+<div class="dashboard-hero">
+
+<h2 class="fw-bold">Welcome Admin 👋</h2>
+
+<p class="lead">
+Manage students, courses, staff and monitor the entire EduSmart system.
+</p>
+
+</div>
+
+
+<!-- STATISTICS CARDS -->
+
+<div class="row g-4">
+
+<div class="col-md-4">
+
+<div class="card stat-card shadow-lg" style="background:linear-gradient(45deg,#0d6efd,#4dabf7);">
+
+<div class="card-body d-flex justify-content-between align-items-center">
+
+<div>
+
+<h5>Total Students</h5>
+<h2>{{ students }}</h2>
+
+</div>
+
+<i class="fa fa-user-graduate fa-3x opacity-75"></i>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="col-md-4">
+
+<div class="card stat-card shadow-lg" style="background:linear-gradient(45deg,#198754,#51cf66);">
+
+<div class="card-body d-flex justify-content-between align-items-center">
+
+<div>
+
+<h5>Total Staff</h5>
+<h2>{{ staff }}</h2>
+
+</div>
+
+<i class="fa fa-chalkboard-teacher fa-3x opacity-75"></i>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="col-md-4">
+
+<div class="card stat-card shadow-lg" style="background:linear-gradient(45deg,#fd7e14,#ffa94d);">
+
+<div class="card-body d-flex justify-content-between align-items-center">
+
+<div>
+
+<h5>Total Courses</h5>
+<h2>{{ courses }}</h2>
+
+</div>
+
+<i class="fa fa-book fa-3x opacity-75"></i>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<!-- QUICK ACTIONS -->
+
+<div class="row mt-5">
+
+<div class="col-md-12">
+
+<div class="card shadow border-0">
+
+<div class="card-body">
+
+<h4 class="mb-4 fw-bold">Quick Actions</h4>
+
+<div class="row text-center g-4">
+
+<div class="col-md-3">
+
+<a href="/panel/courses/" class="btn btn-primary w-100 action-btn">
+
+<i class="fa fa-book fa-2x"></i><br>
+Manage Courses
+
+</a>
+
+</div>
+
+<div class="col-md-3">
+
+<a href="/panel/students/" class="btn btn-success w-100 action-btn">
+
+<i class="fa fa-user-graduate fa-2x"></i><br>
+Manage Students
+
+</a>
+
+</div>
+
+<div class="col-md-3">
+
+<a href="/panel/staff/" class="btn btn-warning w-100 action-btn">
+
+<i class="fa fa-chalkboard-teacher fa-2x"></i><br>
+Manage Staff
+
+</a>
+
+</div>
+
+<div class="col-md-3">
+
+<a href="/notifications/send/" class="btn btn-danger w-100 action-btn">
+
+<i class="fa fa-bell fa-2x"></i><br>
+Send Notification
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<!-- SYSTEM ANALYTICS -->
+
+<div class="row mt-5">
+
+<div class="col-md-12">
+
+<div class="card shadow border-0">
+
+<div class="card-body">
+
+<h4 class="mb-3 fw-bold">System Overview</h4>
+
+<canvas id="statsChart"></canvas>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- CHART -->
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+const ctx = document.getElementById('statsChart');
+
+new Chart(ctx, {
+
+type: 'bar',
+
+data: {
+
+labels: ['Students','Staff','Courses'],
+
+datasets: [{
+
+label: 'System Data',
+
+data: [{{ students }}, {{ staff }}, {{ courses }}],
+
+backgroundColor: [
+
+'#0d6efd',
+'#198754',
+'#fd7e14'
+
+]
+
+}]
+
+},
+
+options: {
+
+responsive:true,
+
+plugins:{
+legend:{display:false}
+}
+
+}
+
+});
+
+</script>
+
+{% endblock %}

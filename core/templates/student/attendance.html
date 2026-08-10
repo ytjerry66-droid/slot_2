@@ -1,0 +1,166 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+
+/* HERO HEADER */
+
+.attendance-hero{
+background:
+linear-gradient(rgba(0,0,0,.65),rgba(0,0,0,.65)),
+url("https://images.unsplash.com/photo-1523240795612-9a054b0db644");
+background-size:cover;
+background-position:center;
+padding:70px;
+border-radius:18px;
+color:white;
+text-align:center;
+margin-bottom:40px;
+box-shadow:0 15px 40px rgba(0,0,0,.3);
+}
+
+
+/* CARD */
+
+.attendance-card{
+background:white;
+border-radius:16px;
+padding:30px;
+box-shadow:0 10px 30px rgba(0,0,0,.15);
+}
+
+
+/* TABLE */
+
+.table-hover tbody tr:hover{
+background:#f5f7ff;
+}
+
+
+/* BADGES */
+
+.badge-present{
+background:#198754;
+padding:6px 12px;
+border-radius:8px;
+}
+
+.badge-absent{
+background:#dc3545;
+padding:6px 12px;
+border-radius:8px;
+}
+
+</style>
+
+
+<div class="container-fluid">
+
+
+<!-- HEADER -->
+
+<div class="attendance-hero">
+
+<h1 class="fw-bold">
+
+<i class="fa fa-calendar-check"></i>
+My Attendance
+
+</h1>
+
+<p class="lead">
+
+View your daily attendance records
+
+</p>
+
+</div>
+
+
+
+<div class="row justify-content-center">
+
+<div class="col-lg-8">
+
+
+<div class="attendance-card">
+
+<h4 class="mb-4 fw-bold">
+
+<i class="fa fa-list text-primary"></i>
+Attendance Records
+
+</h4>
+
+
+<table class="table table-hover">
+
+<thead class="table-dark">
+
+<tr>
+<th>#</th>
+<th>Date</th>
+<th>Status</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for a in attendance %}
+
+<tr>
+
+<td>{{ forloop.counter }}</td>
+
+<td>{{ a.date }}</td>
+
+<td>
+
+{% if a.status == "Present" %}
+
+<span class="badge-present text-white">
+<i class="fa fa-check"></i> Present
+</span>
+
+{% else %}
+
+<span class="badge-absent text-white">
+<i class="fa fa-times"></i> Absent
+</span>
+
+{% endif %}
+
+</td>
+
+</tr>
+
+{% empty %}
+
+<tr>
+
+<td colspan="3" class="text-center text-muted">
+
+<i class="fa fa-info-circle"></i>
+No attendance records found
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

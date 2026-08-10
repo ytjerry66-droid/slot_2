@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+
+/* HEADER */
+
+.notification-header{
+background:
+linear-gradient(rgba(0,0,0,.65),rgba(0,0,0,.65)),
+url("https://images.unsplash.com/photo-1497493292307-31c376b6e479");
+background-size:cover;
+background-position:center;
+padding:50px;
+color:white;
+border-radius:16px;
+margin-bottom:35px;
+text-align:center;
+box-shadow:0 12px 35px rgba(0,0,0,.25);
+}
+
+/* CARD */
+
+.notification-card{
+background:white;
+border-radius:14px;
+box-shadow:0 8px 25px rgba(0,0,0,.12);
+padding:20px;
+margin-bottom:15px;
+display:flex;
+align-items:center;
+gap:15px;
+transition:0.3s;
+}
+
+.notification-card:hover{
+transform:translateY(-3px);
+box-shadow:0 10px 30px rgba(0,0,0,.2);
+}
+
+/* ICON */
+
+.notify-icon{
+width:45px;
+height:45px;
+border-radius:50%;
+background:#0d6efd;
+display:flex;
+align-items:center;
+justify-content:center;
+color:white;
+font-size:18px;
+}
+
+/* MESSAGE */
+
+.notify-message{
+font-size:15px;
+font-weight:500;
+}
+
+/* TIME BADGE */
+
+.notify-time{
+font-size:12px;
+background:#f1f3f5;
+padding:4px 10px;
+border-radius:10px;
+}
+
+</style>
+
+
+<div class="container-fluid">
+
+
+<!-- HEADER -->
+
+<div class="notification-header">
+
+<h2 class="fw-bold">
+
+<i class="fa fa-bell"></i>
+Notifications
+
+</h2>
+
+<p>Latest system notifications and announcements</p>
+
+</div>
+
+
+
+<div class="row">
+
+<div class="col-lg-8 mx-auto">
+
+
+{% for n in notifications %}
+
+<div class="notification-card">
+
+<div class="notify-icon">
+
+<i class="fa fa-bell"></i>
+
+</div>
+
+<div class="flex-grow-1">
+
+<div class="notify-message">
+
+{{ n.message }}
+
+</div>
+
+</div>
+
+<div class="notify-time">
+
+{{ n.created_at|default:"New" }}
+
+</div>
+
+</div>
+
+{% empty %}
+
+<div class="alert alert-info text-center">
+
+<i class="fa fa-info-circle"></i>
+No notifications available
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}
